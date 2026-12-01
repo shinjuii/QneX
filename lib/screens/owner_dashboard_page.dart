@@ -7,6 +7,7 @@ import '../data/session_store.dart';
 import '../data/product_store.dart';
 import '../models/product.dart';
 import '../widgets/logout.dart';
+import 'employees_page.dart';
 import 'inventory_page.dart';
 import 'product_form_page.dart';
 import 'transaction_history_page.dart';
@@ -44,7 +45,6 @@ class OwnerDashboardPage extends StatefulWidget {
 }
 
 class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
-  int _tab = 0;
   final SupabaseClient _supabase = Supabase.instance.client;
   final ProductStore _productStore = ProductStore.instance;
 
@@ -135,6 +135,13 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
       context,
       MaterialPageRoute(builder: (_) => const ProductFormPage()),
     ).then((_) => _fetchDashboardData());
+  }
+
+  void _openEmployees() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const EmployeesPage()),
+    );
   }
 
   void _openReport() {
@@ -261,7 +268,7 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
                 _QuickAction(
                     icon: Icons.group_outlined,
                     label: 'Kelola\nKaryawan',
-                    onTap: () {}),
+                    onTap: _openEmployees),
                 _QuickAction(
                     icon: Icons.bar_chart_rounded,
                     label: 'Laporan\nPenjualan',
@@ -312,14 +319,8 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
       floatingActionButtonLocation: QnexCartFab.location,
       floatingActionButton: const QnexCartFab(),
       bottomNavigationBar: QnexBottomBar(
-        currentIndex: _tab,
-        onTap: (i) {
-          if (i == 4) {
-            qnexGoTo(context, i);
-          } else {
-            setState(() => _tab = i);
-          }
-        },
+        currentIndex: 0,
+        onTap: (i) => qnexGoTo(context, i, self: 0),
       ),
     );
   }
@@ -689,7 +690,13 @@ class _OwnerDrawer extends StatelessWidget {
             ListTile(
                 leading: const Icon(Icons.group_outlined),
                 title: const Text('Karyawan'),
-                onTap: () {}),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const EmployeesPage()),
+                  );
+                }),
             ListTile(
                 leading: const Icon(Icons.bar_chart_rounded),
                 title: const Text('Laporan'),

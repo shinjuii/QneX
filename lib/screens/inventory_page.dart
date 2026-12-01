@@ -251,8 +251,8 @@ class _InventoryPageState extends State<InventoryPage> {
       floatingActionButtonLocation: QnexCartFab.location,
       floatingActionButton: const QnexCartFab(),
       bottomNavigationBar: QnexBottomBar(
-        currentIndex: 0,
-        onTap: (i) => qnexGoTo(context, i),
+        currentIndex: 1,
+        onTap: (i) => qnexGoTo(context, i, self: 1),
       ),
     );
   }
