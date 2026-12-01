@@ -20,6 +20,8 @@ class TrxItem {
   final TrxStatus status;
   final List<TrxLine> lines;
   final int? cashReceived; // hanya untuk pembayaran tunai
+  final String? cashierId; // 'owner' atau id karyawan
+  final String? cashierName;
 
   TrxItem(
     this.id,
@@ -29,6 +31,8 @@ class TrxItem {
     this.status, {
     this.lines = const [],
     this.cashReceived,
+    this.cashierId,
+    this.cashierName,
   });
 
   int get change => cashReceived == null ? 0 : cashReceived! - amount;

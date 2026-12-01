@@ -5,6 +5,7 @@ import '../core/helpers.dart';
 import '../data/report.dart';
 import '../data/transaction_store.dart';
 import '../models/product.dart' show dateOnly;
+import '../widgets/qnex_bottom_bar.dart';
 
 const _dayNames = [
   'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'
@@ -95,6 +96,12 @@ class _WeeklyReportPageState extends State<WeeklyReportPage> {
 
     return Scaffold(
       backgroundColor: AppColors.cream,
+      floatingActionButtonLocation: QnexCartFab.location,
+      floatingActionButton: const QnexCartFab(),
+      bottomNavigationBar: QnexBottomBar(
+        currentIndex: 3,
+        onTap: (i) => qnexGoTo(context, i, self: 3),
+      ),
       body: Column(
         children: [
           // Header
@@ -156,7 +163,7 @@ class _WeeklyReportPageState extends State<WeeklyReportPage> {
 
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 110),
               children: [
                 // Pilih minggu
                 Row(

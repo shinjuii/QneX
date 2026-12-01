@@ -6,6 +6,7 @@ import '../widgets/logout.dart';
 import '../widgets/photo_picker.dart';
 import '../widgets/qnex_bottom_bar.dart';
 import 'business_settings_page.dart';
+import 'employees_page.dart';
 import 'help_page.dart';
 import 'kasir_page.dart';
 
@@ -70,7 +71,7 @@ class _ProfilePageState extends State<ProfilePage> {
       floatingActionButton: const QnexCartFab(),
       bottomNavigationBar: QnexBottomBar(
         currentIndex: 4,
-        onTap: (i) => qnexGoTo(context, i),
+        onTap: (i) => qnexGoTo(context, i, self: 4),
       ),
       body: Column(
         children: [
@@ -162,8 +163,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         label: 'Kelola Pengguna',
                         icon: Icons.group_outlined,
                         selected: false,
-                        onTap: () => showSnack(context,
-                            'Kelola Pengguna akan hadir di versi berikutnya.'),
+                        onTap: () => _push(const EmployeesPage()),
                       ),
                   ],
                 ),
